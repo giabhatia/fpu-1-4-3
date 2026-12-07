@@ -4,12 +4,6 @@
 // Format: S | EEEE | MMM, bias 7.   Examples: 1.0 = 8'h38, 2.0 = 8'h40
 // Ops   : 00 add, 01 sub, 10 mul, 11 div
 //
-// Run (Verilator 5+):
-//   verilator --binary --timing --trace -Wno-fatal --top-module tb_fp8_alu \
-//     fp_unpack_specialcases_normalize.sv fp_addsub.sv fp_mult.sv fp_div.sv \
-//     fp_top.sv tb_fp8_alu.sv
-//   ./obj_dir/Vtb_fp8_alu
-//   gtkwave fp8_alu.vcd
 // ============================================================================
 `timescale 1ns/1ps
 
