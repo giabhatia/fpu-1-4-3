@@ -1,18 +1,14 @@
 // fp_addsub.sv adder & subtractor for 1:4:3 fpu (with bias = 7)
 // Takes already-unpacked operands and the hidden bit is supplied by the unpacker
 module fp_addsub (
-    input  logic       sa, sb_in,     // signs
+    input  logic       sa, sb,     // signs
     input  logic [3:0] ea, eb,        // exponents
     input  logic [3:0] fa, fb,        // {hidden, M[2:0]}
-    input  logic       sub,           // 0 = add, 1 = subtract
 
     output logic       res_sign,
     output logic [3:0] res_exp,
     output logic [7:0] res_sum        // {carry, hidden, M[2:0], G, R, S}
 );
-
-    logic sb;
-    assign sb = sb_in ^ sub;          // subtraction = flip B's sign
 
     // ---------- Swap so "large" has the bigger magnitude ----------
     logic a_ge_b;                     // 1 if |A| >= |B| and zero otherwise (read as a greater than b)
@@ -61,6 +57,6 @@ module fp_addsub (
 
     assign res_exp  = e_l;
     assign res_sum  = sum;
-    assign res_sign = (sum == 8'd0) ? 1'b0 : s_l;
+    assign res_sign = (sum == 8'd0) ? (s_l & s_s) : s_l;
 
 endmodule
