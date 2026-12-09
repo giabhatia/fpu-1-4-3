@@ -137,8 +137,8 @@ module tb_fp8_alu;
     check_exact(8'h44, 8'h3C, 2'b11, 8'h40, 0, 0, 0);  // 3.0 / 1.5 = 2.0
     check_exact(8'h38, 8'h40, 2'b11, 8'h30, 0, 0, 0);  // 1.0 / 2.0 = 0.5
     check_exact(8'h38, 8'h48, 2'b11, 8'h28, 0, 0, 0);  // 1.0 / 4.0 = 0.25
-    // 1.0/1.5 = 0.6667 -> exact 1.0101.. x 2^-1. Your normalizer ROUNDS TO NEAREST EVEN,
-    // so mantissa .333 rounds up to .011 -> 8'h33. (Truncation would give 8'h32.)
+    // 1.0/1.5 = 0.6667 -> exact 1.0101.. x 2^-1. normalizer ROUNDS TO NEAREST EVEN,
+    // mantissa .333 rounds up to .011 -> 8'h33. (Truncation would give 8'h32.)
     check_exact(8'h38, 8'h3C, 2'b11, 8'h33, 0, 0, 0);
 
     $display("=== OVERFLOW / UNDERFLOW ===");
@@ -154,7 +154,6 @@ module tb_fp8_alu;
     check_exact(8'h78, 8'h38, 2'b00, 8'h78, 0, 0, 0);  // inf + 1.0 = inf
     check_exact(8'h38, 8'h78, 2'b11, 8'h00, 0, 0, 0);  // 1.0 / inf = 0
     // 1.0 / 0 returns inf. As written, divide-by-zero does NOT set invalid.
-    // Your Check-In 2 says it should. Change the last 0 to 1 if you fix the RTL.
     check_exact(8'h38, 8'h00, 2'b11, 8'h78, 0, 0, 0);
     check_nan  (8'h00, 8'h00, 2'b11, 1);               // 0 / 0     = NaN, invalid
     check_nan  (8'h78, 8'h78, 2'b01, 1);               // inf - inf = NaN, invalid
